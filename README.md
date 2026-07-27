@@ -66,9 +66,9 @@ Terraform and libvirt
                         Kubernetes cluster
                                 ↓
                                 Networking, platform services, security and validation
-                                ```
+```
 
-                                ---
+---
 
 ## Technical Skills
 
