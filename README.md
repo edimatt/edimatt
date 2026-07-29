@@ -22,31 +22,36 @@ My current focus is on:
 
 ## Featured Projects
 
-### [Kubernetes Infrastructure with Terraform and libvirt](https://github.com/edimatt/k8s-terraform-cluster-setup)
+### [Kubernetes Homelab Infrastructure with Terraform and libvirt](https://github.com/edimatt/k8s-terraform-cluster-setup)
 
-Terraform-based infrastructure for provisioning SSH-ready Ubuntu virtual machines for a personal Kubernetes homelab on KVM/libvirt.
+Terraform infrastructure for provisioning a reproducible two-node Kubernetes homelab on KVM/libvirt, with one control-plane VM and one worker VM.
 
 **Highlights:**
 
 * Terraform and the libvirt provider
+* Dedicated NAT network managed as code
+* Deterministic MAC addresses and DHCP reservations
+* Stable control-plane and worker IP addresses
+* DHCP lease verification
+* Generated Ansible inventory
 * Ubuntu cloud images and cloud-init
 * Copy-on-write qcow2 disks
 * UEFI virtual machines
-* Stable network identities
-* Key-based SSH access
-* Parameterised compute, storage, and networking
+* Parameterised compute, storage, image, and networking settings
 
 ---
 
-### [Kubernetes Cluster Automation with Ansible](https://github.com/edimatt/k8s-ansible-cluster-setup)
+### [Kubernetes Platform Automation with Ansible](https://github.com/edimatt/k8s-ansible-cluster-setup)
 
-Ansible automation for configuring Ubuntu nodes and bootstrapping a Kubernetes homelab with platform, networking, observability, and security components.
+Ansible automation that transforms SSH-ready Ubuntu nodes into a two-node Kubernetes platform with networking, ingress, storage, observability, security controls, and validation.
 
 **Highlights:**
 
 * Kubernetes bootstrap with kubeadm
-* containerd and systemd cgroups
-* Cilium networking and LoadBalancer IPAM
+* Automated worker-node joining
+* containerd with systemd cgroups
+* Cilium networking and L2 LoadBalancer IPAM
+* Gateway API support
 * ingress-nginx and cert-manager
 * Local persistent storage
 * Metrics Server and optional monitoring
@@ -54,19 +59,56 @@ Ansible automation for configuring Ubuntu nodes and bootstrapping a Kubernetes h
 * Firewall and Pod Security controls
 * Role-based automation and validation
 
-Together, these two repositories demonstrate the complete platform flow:
+---
+
+### [Task Manager — From Python Application to Kubernetes Workload](https://github.com/edimatt/task-manager)
+
+A self-hosted task-management application built with FastAPI, a command-line client, and SQLite, used to demonstrate the complete software delivery lifecycle from source code to Linux package, container image, registry, and Kubernetes deployment.
+
+**Highlights:**
+
+* FastAPI service and Python CLI
+* Task status, ownership, due dates, notes, and search
+* Automated tests and reproducible development with `uv`
+* Fedora RPM packaging
+* Hardened systemd service
+* GitHub Actions CI/CD pipeline
+* Artifact flow from source distribution to RPM to container image
+* Published images on Docker Hub and GitHub Container Registry
+* Non-root container execution
+* Kubernetes deployment with persistent storage, resource controls, and health probes
+
+---
+
+## End-to-End Platform Flow
+
+Together, these repositories demonstrate a complete platform-engineering workflow:
 
 ```text
 Terraform and libvirt
         ↓
-        SSH-ready Ubuntu nodes
-                ↓
-                Ansible configuration
-                        ↓
-                        Kubernetes cluster
-                                ↓
-                                Networking, platform services, security and validation
+Two-node virtual infrastructure
+        ↓
+Generated Ansible inventory
+        ↓
+Ansible configuration
+        ↓
+Kubernetes platform
+        ↓
+Task Manager build, test and packaging
+        ↓
+RPM and container image
+        ↓
+Docker Hub and GHCR
+        ↓
+Kubernetes workload deployment
 ```
+
+The projects intentionally separate responsibilities:
+
+* **Terraform** owns virtual infrastructure, storage, networking, stable node identity, and infrastructure outputs.
+* **Ansible** owns operating-system configuration, Kubernetes bootstrap, platform services, security controls, and validation.
+* **Task Manager** demonstrates application engineering, packaging, CI/CD, container publishing, and deployment onto the platform.
 
 ---
 
