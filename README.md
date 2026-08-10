@@ -18,7 +18,7 @@ My current focus is on:
 * Python-based operational tooling
 * Reliable and secure enterprise platforms
 
-[Download the latest CV](https://github.com/edimatt/cv-as-code/releases/latest/download/cv.pdf)<br>
+[Download my latest CV](https://github.com/edimatt/cv-as-code/releases/latest/download/cv.pdf)<br>
 
 ---
 
